@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[MYX] Ministry of Transport</title>
+<meta name="description" content="Official portal of the [MYX] Ministry of Transport - a Malaysian roleplay community.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a; --card:#121212; --card2:#181818; --line:rgba(255,255,255,.12);
+  --y:#facc15; --y2:#fde047; --text:#f2f2f2; --muted:#9b9b9b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Inter',sans-serif;color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-color:var(--bg);
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:64px 64px;background-attachment:fixed}
+h1,h2,h3,h4{font-family:'Manrope','Inter',sans-serif;font-weight:700;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--y);color:#000}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top strip */
+.strip{position:relative;background:#000;color:#8c8c8c;font-size:12px;padding:11px 28px 7px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.strip:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(-45deg,var(--y) 0 12px,#000 12px 24px)}
+.strip b{color:var(--y);font-weight:600}
+.strip .r{display:flex;align-items:center;gap:18px}
+.lang{display:flex;border:1px solid rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.lang button{background:none;border:0;color:#9b9b9b;font:600 11px 'Inter',sans-serif;letter-spacing:1px;padding:4px 12px;cursor:pointer;transition:.25s}
+.lang button.on{background:var(--y);color:#000}
+.lang button:not(.on):hover{color:#fff}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 28px;transition:box-shadow .3s}
+nav.sh{box-shadow:0 6px 24px rgba(0,0,0,.6)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px}
+.brand strong{display:block;font-family:'Manrope',sans-serif;font-size:16px;color:#fff;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.brand small{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--y);font-weight:600}
+.links{display:flex;gap:30px;font-size:14px;font-weight:500}
+.links a{color:#a8a8a8;padding:6px 0;border-bottom:2px solid transparent;transition:.25s}
+.links a:hover{color:#fff;border-color:var(--y)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:7px 9px;cursor:pointer;color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:104px 28px 160px;
+  background:radial-gradient(ellipse 60% 70% at 85% 10%,rgba(250,204,21,.13),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.55),rgba(10,10,10,0))}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 90% at 70% 30%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 90% at 70% 30%,#000 10%,transparent 75%)}
+.hero-in{position:relative;max-width:1150px;margin:0 auto;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--y);font-weight:600;margin-bottom:22px}
+.eyebrow:before{content:"";width:34px;height:2px;background:var(--y)}
+.hero h1{font-size:clamp(38px,5.6vw,66px);line-height:1.04;font-weight:800;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero p{margin:24px 0 36px;color:#b3b3b3;font-size:17px;max-width:540px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:4px;font-weight:600;font-size:14px;letter-spacing:.3px;transition:.25s;border:1px solid transparent}
+.btn.gold{background:var(--y);color:#000}
+.btn.gold:hover{background:var(--y2);transform:translateY(-2px)}
+.btn.ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.emblem{display:grid;place-items:center;position:relative}
+.emblem .ring{position:absolute;border-radius:50%;border:1px solid rgba(250,204,21,.28)}
+.emblem .r1{width:330px;height:330px;animation:spin 60s linear infinite;border-style:dashed}
+.emblem .r2{width:255px;height:255px;border-color:rgba(255,255,255,.14)}
+.emblem svg{width:190px;height:190px;position:relative;filter:drop-shadow(0 10px 36px rgba(250,204,21,.18))}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* quick links */
+.quick{max-width:1150px;margin:-76px auto 0;padding:0;position:relative;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--y);border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.6);width:calc(100% - 56px)}
+.quick a{padding:26px 24px;display:flex;gap:16px;align-items:flex-start;transition:.25s;border-right:1px solid var(--line)}
+.quick a:last-child{border-right:0}
+.quick a:hover{background:var(--card2)}
+.quick svg.i{color:var(--y);width:30px;height:30px}
+.quick h4{font-size:16px;color:#fff;margin-bottom:2px}
+.quick p{font-size:13px;color:var(--muted);line-height:1.45}
+
+section{padding:96px 28px}
+.wrap{max-width:1150px;margin:0 auto}
+.alt{background:rgba(0,0,0,.55);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-h{margin-bottom:48px;max-width:640px}
+.sec-h small{display:block;color:var(--y);font-size:12px;letter-spacing:2.5px;font-weight:600;text-transform:uppercase;margin-bottom:10px}
+.sec-h h2{font-size:clamp(28px,3.6vw,40px);color:#fff;line-height:1.15;font-weight:800}
+.sec-h.c{margin-left:auto;margin-right:auto;text-align:center}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.about p{color:var(--muted);margin-bottom:16px}
+.vm{display:grid;gap:18px}
+.vm div{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--y);padding:22px 24px;border-radius:4px}
+.vm h3{font-size:18px;color:#fff;margin-bottom:6px}
+.vm p{font-size:14px;margin:0}
+
+/* stats */
+.stats{background:var(--y);color:#000;padding:52px 28px}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{text-align:center;padding:6px 10px;border-right:1px solid rgba(0,0,0,.2)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:'Manrope',sans-serif;font-size:44px;color:#000;font-weight:800;letter-spacing:-.03em}
+.stat span{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:rgba(0,0,0,.7);font-weight:600}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px 28px;transition:.3s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--y);transition:width .4s}
+.card:hover{transform:translateY(-4px);border-color:rgba(250,204,21,.5);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.card:hover:before{width:100%}
+.card .ic{width:50px;height:50px;border-radius:6px;background:#1d1d1d;color:var(--y);display:grid;place-items:center;margin-bottom:18px;transition:.3s;border:1px solid var(--line)}
+.card:hover .ic{background:var(--y);color:#000;border-color:var(--y)}
+.card h3{font-size:19px;color:#fff;margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted)}
+
+/* org */
+.org{display:flex;flex-direction:column;align-items:center}
+.node{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 20px 18px;text-align:center;width:230px;position:relative;transition:.3s}
+.node:hover{border-color:rgba(250,204,21,.5);box-shadow:0 14px 34px rgba(0,0,0,.5);transform:translateY(-3px)}
+.node .av{width:60px;height:60px;border-radius:50%;margin:0 auto 12px;background:#000;color:var(--y);display:grid;place-items:center;border:2px solid var(--y)}
+.node .av svg.i{width:28px;height:28px;stroke-width:1.5}
+.node h4{font-size:16px;color:#fff}
+.node small{display:block;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--y);font-weight:600;margin-top:3px}
+.node em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:6px}
+.node.top{border-top:3px solid var(--y);width:260px}
+.vline{width:1px;height:36px;background:rgba(255,255,255,.28);margin:0 auto}
+.row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;position:relative;padding-top:36px}
+.row:before{content:"";position:absolute;top:0;left:calc(50% - var(--span,300px));right:calc(50% - var(--span,300px));height:1px;background:rgba(255,255,255,.28)}
+.row.two{--span:126px}.row.four{--span:495px}
+.row .node:before{content:"";position:absolute;top:-36px;left:50%;width:1px;height:36px;background:rgba(255,255,255,.28)}
+
+/* news */
+.list{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:130px 1fr auto;gap:28px;align-items:center;padding:26px 8px;border-bottom:1px solid var(--line);transition:.25s}
+.item:hover{background:var(--card);padding-left:20px}
+.item time{font-size:13px;color:var(--y);font-weight:600;letter-spacing:.5px}
+.item h3{font-size:19px;color:#fff;margin-bottom:2px}
+.item p{font-size:14px;color:var(--muted)}
+.tagl{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:#b3b3b3;font-weight:600;white-space:nowrap}
+
+/* cta */
+.cta{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--y);color:#fff;border-radius:6px;padding:52px 48px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta:after{content:"";position:absolute;right:0;top:0;bottom:0;width:260px;background:repeating-linear-gradient(-45deg,rgba(250,204,21,.09) 0 12px,transparent 12px 24px);pointer-events:none}
+.cta h2{font-size:30px;margin-bottom:6px;font-weight:800}
+.cta p{color:#b3b3b3;max-width:520px}
+.cta .btn{position:relative;z-index:1}
+
+footer{position:relative;background:#000;color:#8c8c8c;padding:60px 28px 26px;border-top:1px solid var(--line)}
+footer:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(-45deg,var(--y) 0 12px,#000 12px 24px)}
+.f-in{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer h5{color:#fff;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;font-family:'Inter',sans-serif;font-weight:600}
+footer p,footer a{display:block;font-size:13px;margin-bottom:8px}
+footer a:hover{color:var(--y)}
+.disc{max-width:1150px;margin:36px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#6f6f6f;line-height:1.6}
+
+[hidden]{display:none!important}
+button.btn{font-family:'Inter',sans-serif;cursor:pointer}
+.devs{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.vault{max-width:780px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--y);border-radius:6px;padding:40px 36px;text-align:center}
+.lockic{width:58px;height:58px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:#000;border:2px solid var(--y);color:var(--y)}
+.vault p{color:var(--muted);font-size:14px;max-width:460px;margin:0 auto 22px}
+#pwform{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#pw{background:#000;border:1px solid var(--line);color:#fff;font:500 15px 'Inter',sans-serif;letter-spacing:2px;padding:13px 16px;border-radius:4px;min-width:250px;outline:none;transition:.25s}
+#pw:focus{border-color:var(--y);box-shadow:0 0 0 3px rgba(250,204,21,.18)}
+#pwmsg{min-height:22px;margin-top:14px;font-size:13px;color:#ff7a7a}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px;text-align:left;color:#b3b3b3;font-size:14px}
+.vhead .btn{padding:9px 18px;background:none}
+#vbody{text-align:left;grid-template-columns:repeat(2,1fr)}
+#vbody a.card{display:block}
+
+@media(max-width:900px){
+  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#0a0a0a;padding:18px 28px;gap:14px;border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .menu-btn{display:block}
+  .hero{padding:64px 22px 130px}
+  .hero-in,.about,.grid,.f-in,#vbody{grid-template-columns:1fr}
+  .emblem{display:none}
+  .quick{grid-template-columns:1fr 1fr;margin-top:-60px}
+  .quick a:nth-child(2){border-right:0}
+  .quick a:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:28px 0}
+  .stat:nth-child(2){border-right:0}
+  .row:before,.row .node:before{display:none}
+  .row{padding-top:0;margin-top:0}
+  .vline{height:22px}
+  .item{grid-template-columns:1fr;gap:6px}
+  .cta{padding:38px 28px}
+  .vault{padding:30px 20px}
+}
+@media(max-width:520px){.quick{grid-template-columns:1fr}.quick a{border-right:0!important;border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 13l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4H3z"/><path d="M3 13h18"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-2 5.4-2 6 0M14 10h4M14 14h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 10h8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></symbol>
+  <symbol id="crest" viewBox="0 0 100 100"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#eab308"/></linearGradient></defs>
+    <path d="M50 4L90 20v30c0 24-18 40-40 47C28 90 10 74 10 50V20z" fill="#0a0a0a" stroke="url(#cg)" stroke-width="3"/>
+    <path d="M50 14L80 26v24c0 18-13 30-30 36C33 80 20 68 20 50V26z" fill="none" stroke="url(#cg)" stroke-width="1" opacity=".6"/>
+    <path d="M28 60l14-22 8 12 8-12 14 22" fill="none" stroke="url(#cg)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="50" cy="27" r="4" fill="url(#cg)"/>
+    <text x="50" y="80" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#facc15" letter-spacing="2">MYX</text></symbol>
+</svg>
+
+<div class="strip">
+  <span data-i="strip">Roleplay Community Portal &nbsp;|&nbsp; <b>[MYX]</b> Malaysia Roleplay</span>
+  <div class="r">
+    <span id="clock">--</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="en" class="on">EN</button><button data-l="ms">BM</button>
+    </div>
+  </div>
+</div>
+
+<nav id="nav">
+  <a href="#home" class="brand">
+    <svg viewBox="0 0 100 100"><use href="#crest"/></svg>
+    <div><strong>[MYX] Ministry of Transport</strong><small data-i="brand_sub">Official Portal</small></div>
+  </a>
+  <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')"><svg class="i"><use href="#i-menu"/></svg></button>
+  <div class="links">
+    <a href="#about" data-i="nav_about">About</a>
+    <a href="#services" data-i="nav_services">Services</a>
+    <a href="#structure" data-i="nav_structure">Leadership</a>
+    <a href="#news" data-i="nav_news">Announcements</a>
+    <a href="#staff" data-i="nav_staff">Staff</a>
+    <a href="#join" data-i="nav_join">Join</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-in">
+    <div>
+      <span class="eyebrow rv" data-i="hero_tag">Official Portal · Beta</span>
+      <h1 class="rv d1"><em>[MYX]</em><br>Ministry of Transport</h1>
+      <p class="rv d2" data-i="hero_p">Managing transport systems, vehicle registration and road safety within the Malaysian roleplay community.</p>
+      <div class="btns rv d3">
+        <a class="btn gold" href="#join"><span data-i="btn_join">Join Us</span><svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#services" data-i="btn_services">Our Services</a>
+      </div>
+    </div>
+    <div class="emblem rv d2">
+      <div class="ring r1"></div><div class="ring r2"></div>
+      <svg viewBox="0 0 100 100"><use href="#crest"/></svg>
+    </div>
+  </div>
+</header>
+
+<div class="quick">
+  <a href="#services"><svg class="i"><use href="#i-car"/></svg><div><h4 data-i="q1h">Plate Registration</h4><p data-i="q1p">Register and verify vehicle plates.</p></div></a>
+  <a href="#services"><svg class="i"><use href="#i-id"/></svg><div><h4 data-i="q2h">Driving Licence</h4><p data-i="q2p">Apply for or renew your licence.</p></div></a>
+  <a href="#services"><svg class="i"><use href="#i-doc"/></svg><div><h4 data-i="q3h">Complaints</h4><p data-i="q3p">Submit feedback or a report.</p></div></a>
+  <a href="#join"><svg class="i"><use href="#i-chat"/></svg><div><h4 data-i="q4h">Official Discord</h4><p data-i="q4p">Join the community server.</p></div></a>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="sec-h rv" style="margin-bottom:24px"><small data-i="about_k">About Us</small><h2 data-i="about_h">A structured and fair transport department</h2></div>
+      <p class="rv d1" data-i="about_p1">The [MYX] Ministry of Transport is the roleplay department responsible for managing transport within our community, including vehicle registration, licensing and the enforcement of road rules.</p>
+      <p class="rv d2" data-i="about_p2">We work to provide an organised, fair and realistic roleplay experience for every player.</p>
+    </div>
+    <div class="vm">
+      <div class="rv d1"><h3 data-i="vis_h">Vision</h3><p data-i="vis_p">To be the most organised, transparent and trusted transport department in roleplay.</p></div>
+      <div class="rv d2"><h3 data-i="mis_h">Mission</h3><p data-i="mis_p">To provide fast services, clear rules and an enjoyable roleplay environment.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat rv"><b data-n="150" data-s="+">0</b><span data-i="st1">Registered vehicles</span></div>
+    <div class="stat rv d1"><b data-n="40" data-s="+">0</b><span data-i="st2">Active officers</span></div>
+    <div class="stat rv d2"><b data-n="12" data-s="">0</b><span data-i="st3">Services</span></div>
+    <div class="stat rv d3"><b data-n="24" data-s="/7">0</b><span data-i="st4">Online system</span></div>
+  </div>
+</div>
+
+<section id="services" class="alt">
+  <div class="wrap">
+    <div class="sec-h c rv"><small data-i="svc_k">What We Offer</small><h2 data-i="svc_h">Our Services</h2></div>
+    <div class="grid">
+      <div class="card rv"><div class="ic"><svg class="i"><use href="#i-car"/></svg></div><h3 data-i="s1h">Plate Registration</h3><p data-i="s1p">Register and check vehicle plate numbers through the myKL plate system.</p></div>
+      <div class="card rv d1"><div class="ic"><svg class="i"><use href="#i-id"/></svg></div><h3 data-i="s2h">Driving Licence</h3><p data-i="s2p">Applications, renewals and status checks for driving licences.</p></div>
+      <div class="card rv d2"><div class="ic"><svg class="i"><use href="#i-shield"/></svg></div><h3 data-i="s3h">Enforcement</h3><p data-i="s3p">Road safety monitoring and action against rule violations.</p></div>
+      <div class="card rv"><div class="ic"><svg class="i"><use href="#i-clip"/></svg></div><h3 data-i="s4h">Vehicle Inspection</h3><p data-i="s4p">Roadworthiness checks for registered vehicles.</p></div>
+      <div class="card rv d1"><div class="ic"><svg class="i"><use href="#i-doc"/></svg></div><h3 data-i="s5h">Complaints &amp; Feedback</h3><p data-i="s5p">Send complaints or suggestions directly to management.</p></div>
+      <div class="card rv d2"><div class="ic"><svg class="i"><use href="#i-chat"/></svg></div><h3 data-i="s6h">MOT Discord Bot</h3><p data-i="s6p">Use the official bot commands for quick requests on our Discord server.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="structure">
+  <div class="wrap">
+    <div class="sec-h c rv"><small data-i="org_k">Leadership</small><h2 data-i="org_h">Organisation Structure</h2></div>
+    <div class="org">
+      <div class="node top rv"><div class="av"><svg class="i"><use href="#i-user"/></svg></div><h4 data-i="nm">Full Name</h4><small data-i="r_min">Minister of Transport</small><em>@discord_username</em></div>
+      <div class="vline"></div>
+      <div class="row two">
+        <div class="node rv"><div class="av"><svg class="i"><use href="#i-user"/></svg></div><h4 data-i="nm">Full Name</h4><small data-i="r_dep">Deputy Minister</small><em>@discord_username</em></div>
+        <div class="node rv d1"><div class="av"><svg class="i"><use href="#i-user"/></svg></div><h4 data-i="nm">Full Name</h4><small data-i="r_sec">Secretary General</small><em>@discord_username</em></div>
+      </div>
+      <div class="vline"></div>
+      <div class="row four">
+        <div class="node rv"><div class="av"><svg class="i"><use href="#i-user"/></svg></div><h4 data-i="nm">Full Name</h4><small data-i="r_d1">Director, Registration</small><em>@discord_username</em></div>
+        <div class="node rv d1"><div class="av"><svg class="i"><use href="#i-user"/></svg></div><h4 data-i="nm">Full Name</h4><small data-i="r_d2">Director, Enforcement</small><em>@discord_username</em></div>
+        <div class="node rv d2"><div class="av"><svg class="i"><use href="#i-user"/></svg></div><h4 data-i="nm">Full Name</h4><small data-i="r_d3">Director, Technical</small><em>@discord_username</em></div>
+        <div class="node rv d3"><div class="av"><svg class="i"><use href="#i-user"/></svg></div><h4 data-i="nm">Full Name</h4><small data-i="r_d4">Director, Development</small><em>@discord_username</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="developers" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h c rv"><small data-i="dev_k">Development Team</small><h2 data-i="dev_h">Developers</h2></div>
+    <div class="devs">
+      <div class="node rv"><div class="av"><svg class="i"><use href="#i-code"/></svg></div><h4>StayHottt</h4><small data-i="r_dev">Developer</small></div>
+      <div class="node rv d1"><div class="av"><svg class="i"><use href="#i-code"/></svg></div><h4>SussyBoy1346</h4><small data-i="r_dev">Developer</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="news" class="alt">
+  <div class="wrap">
+    <div class="sec-h rv"><small data-i="news_k">Latest</small><h2 data-i="news_h">Announcements</h2></div>
+    <div class="list">
+      <div class="item rv"><time data-i="d1">30 Nov 2026</time><div><h3 data-i="n1h">MOT Portal Beta Launched</h3><p data-i="n1p">The beta version of the official website is now open for testing and feedback.</p></div><span class="tagl" data-i="t1">System</span></div>
+      <div class="item rv d1"><time data-i="d2">29 Nov 2026</time><div><h3 data-i="n2h">myKL Plate System Is Live</h3><p data-i="n2p">Players can now register vehicle plates through the Discord bot.</p></div><span class="tagl" data-i="t2">Registration</span></div>
+      <div class="item rv d2"><time data-i="d3">28 Nov 2026</time><div><h3 data-i="n3h">Officer Recruitment Open</h3><p data-i="n3p">We are looking for dedicated officers to join the ministry.</p></div><span class="tagl" data-i="t3">Recruitment</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="staff">
+  <div class="wrap">
+    <div class="sec-h c rv"><small data-i="staff_k">Restricted</small><h2 data-i="staff_h">Staff Area</h2></div>
+    <div class="vault rv d1">
+      <div id="gate">
+        <div class="lockic"><svg class="i"><use href="#i-lock"/></svg></div>
+        <p data-i="staff_p">For MOT staff only. The access code is posted in the staff Discord channel and changes every week.</p>
+        <form id="pwform" autocomplete="off">
+          <input id="pw" type="password" autocomplete="off" maxlength="64" required placeholder="Enter access code">
+          <button class="btn gold" type="submit"><span data-i="staff_btn">Unlock</span></button>
+        </form>
+        <div id="pwmsg" role="alert"></div>
+      </div>
+      <div id="vault" hidden>
+        <div class="vhead"><span data-i="staff_welcome">Welcome, staff. Everything below is confidential.</span><button id="lockbtn" class="btn ghost" type="button"><span data-i="staff_lock">Lock</span></button></div>
+        <div class="grid" id="vbody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta rv">
+      <div><h2 data-i="cta_h">Interested in joining the Ministry?</h2><p data-i="cta_p">Join our official Discord server for registration details and interview information.</p></div>
+      <a class="btn gold" href="https://discord.gg/rETMqyddJr" target="_blank" rel="noopener"><span data-i="cta_b">Join Discord</span><svg class="i" style="width:18px;height:18px"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer style="margin-top:96px">
+  <div class="f-in">
+    <div><h5>[MYX] Ministry of Transport</h5><p data-i="f_desc">Transport department of a Malaysian roleplay community. This portal is currently in beta.</p></div>
+    <div><h5 data-i="f_links">Links</h5><a href="#about" data-i="nav_about">About</a><a href="#services" data-i="nav_services">Services</a><a href="#structure" data-i="nav_structure">Leadership</a></div>
+    <div><h5 data-i="f_contact">Contact</h5><a href="https://discord.gg/rETMqyddJr" target="_blank" rel="noopener" data-i="f_dc">Official Discord</a><a href="#" data-i="f_cp">Complaints</a></div>
+  </div>
+  <div class="disc" data-i="disc">© 2026 [MYX] Ministry of Transport. This is a roleplay (game) community website and is <b>not affiliated</b> with the Government of Malaysia or any real ministry.</div>
+</footer>
+
+<script>
+const T={
+en:{
+strip:'Roleplay Community Portal &nbsp;|&nbsp; <b>[MYX]</b> Malaysia Roleplay',
+brand_sub:'Official Portal',nav_about:'About',nav_services:'Services',nav_structure:'Leadership',nav_news:'Announcements',nav_join:'Join',nav_staff:'Staff',
+hero_tag:'Official Portal · Beta',
+hero_p:'Managing transport systems, vehicle registration and road safety within the Malaysian roleplay community.',
+btn_join:'Join Us',btn_services:'Our Services',
+q1h:'Plate Registration',q1p:'Register and verify vehicle plates.',q2h:'Driving Licence',q2p:'Apply for or renew your licence.',
+q3h:'Complaints',q3p:'Submit feedback or a report.',q4h:'Official Discord',q4p:'Join the community server.',
+about_k:'About Us',about_h:'A structured and fair transport department',
+about_p1:'The [MYX] Ministry of Transport is the roleplay department responsible for managing transport within our community, including vehicle registration, licensing and the enforcement of road rules.',
+about_p2:'We work to provide an organised, fair and realistic roleplay experience for every player.',
+vis_h:'Vision',vis_p:'To be the most organised, transparent and trusted transport department in roleplay.',
+mis_h:'Mission',mis_p:'To provide fast services, clear rules and an enjoyable roleplay environment.',
+st1:'Registered vehicles',st2:'Active officers',st3:'Services',st4:'Online system',
+svc_k:'What We Offer',svc_h:'Our Services',
+s1h:'Plate Registration',s1p:'Register and check vehicle plate numbers through the myKL plate system.',
+s2h:'Driving Licence',s2p:'Applications, renewals and status checks for driving licences.',
+s3h:'Enforcement',s3p:'Road safety monitoring and action against rule violations.',
+s4h:'Vehicle Inspection',s4p:'Roadworthiness checks for registered vehicles.',
+s5h:'Complaints &amp; Feedback',s5p:'Send complaints or suggestions directly to management.',
+s6h:'MOT Discord Bot',s6p:'Use the official bot commands for quick requests on our Discord server.',
+org_k:'Leadership',org_h:'Organisation Structure',nm:'Full Name',
+r_min:'Minister of Transport',r_dep:'Deputy Minister',r_sec:'Secretary General',
+r_d1:'Director, Registration',r_d2:'Director, Enforcement',r_d3:'Director, Technical',r_d4:'Director, Development',
+news_k:'Latest',news_h:'Announcements',
+d1:'30 Nov 2026',d2:'29 Nov 2026',d3:'28 Nov 2026',
+n1h:'MOT Portal Beta Launched',n1p:'The beta version of the official website is now open for testing and feedback.',t1:'System',
+n2h:'myKL Plate System Is Live',n2p:'Players can now register vehicle plates through the Discord bot.',t2:'Registration',
+n3h:'Officer Recruitment Open',n3p:'We are looking for dedicated officers to join the ministry.',t3:'Recruitment',
+cta_h:'Interested in joining the Ministry?',cta_p:'Join our official Discord server for registration details and interview information.',cta_b:'Join Discord',
+f_desc:'Transport department of a Malaysian roleplay community. This portal is currently in beta.',
+f_links:'Links',f_contact:'Contact',f_dc:'Official Discord',f_cp:'Complaints',
+dev_k:'Development Team',dev_h:'Developers',r_dev:'Developer',
+staff_k:'Restricted',staff_h:'Staff Area',staff_p:'For MOT staff only. The access code is posted in the staff Discord channel and changes every week.',
+staff_ph:'Enter access code',staff_btn:'Unlock',staff_lock:'Lock',staff_welcome:'Welcome, staff. Everything below is confidential.',
+staff_wrong:'Incorrect or expired code.',staff_wait:'Too many attempts. Try again in a few minutes.',staff_off:'Staff area is unavailable right now.',
+disc:'© 2026 [MYX] Ministry of Transport. This is a roleplay (game) community website and is <b>not affiliated</b> with the Government of Malaysia or any real ministry.'
+},
+ms:{
+strip:'Portal Komuniti Roleplay &nbsp;|&nbsp; <b>[MYX]</b> Malaysia Roleplay',
+brand_sub:'Portal Rasmi',nav_about:'Tentang',nav_services:'Perkhidmatan',nav_structure:'Kepimpinan',nav_news:'Pengumuman',nav_join:'Sertai',nav_staff:'Staf',
+hero_tag:'Portal Rasmi · Beta',
+hero_p:'Menguruskan sistem pengangkutan, pendaftaran kenderaan dan keselamatan jalan raya dalam komuniti roleplay Malaysia.',
+btn_join:'Sertai Kami',btn_services:'Perkhidmatan Kami',
+q1h:'Pendaftaran Plat',q1p:'Daftar dan semak plat kenderaan.',q2h:'Lesen Memandu',q2p:'Mohon atau baharui lesen anda.',
+q3h:'Aduan',q3p:'Hantar maklum balas atau laporan.',q4h:'Discord Rasmi',q4p:'Sertai server komuniti.',
+about_k:'Tentang Kami',about_h:'Jabatan pengangkutan yang teratur dan adil',
+about_p1:'[MYX] Ministry of Transport ialah jabatan roleplay yang bertanggungjawab mengurus pengangkutan dalam komuniti kami, termasuk pendaftaran kenderaan, pelesenan dan penguatkuasaan peraturan jalan raya.',
+about_p2:'Kami berusaha menyediakan pengalaman roleplay yang teratur, adil dan realistik untuk setiap pemain.',
+vis_h:'Visi',vis_p:'Menjadi jabatan pengangkutan roleplay yang paling teratur, telus dan dipercayai.',
+mis_h:'Misi',mis_p:'Menyediakan perkhidmatan pantas, peraturan jelas dan persekitaran roleplay yang menyeronokkan.',
+st1:'Kenderaan berdaftar',st2:'Pegawai aktif',st3:'Perkhidmatan',st4:'Sistem atas talian',
+svc_k:'Apa Yang Kami Tawarkan',svc_h:'Perkhidmatan Kami',
+s1h:'Pendaftaran Plat',s1p:'Daftar dan semak nombor plat kenderaan melalui sistem plat myKL.',
+s2h:'Lesen Memandu',s2p:'Permohonan, pembaharuan dan semakan status lesen memandu.',
+s3h:'Penguatkuasaan',s3p:'Pemantauan keselamatan jalan raya dan tindakan terhadap pelanggaran peraturan.',
+s4h:'Pemeriksaan Kenderaan',s4p:'Pemeriksaan kelayakan jalan bagi kenderaan berdaftar.',
+s5h:'Aduan &amp; Maklum Balas',s5p:'Hantar aduan atau cadangan terus kepada pihak pengurusan.',
+s6h:'Bot Discord MOT',s6p:'Gunakan arahan bot rasmi untuk urusan pantas di server Discord kami.',
+org_k:'Kepimpinan',org_h:'Struktur Organisasi',nm:'Nama Penuh',
+r_min:'Menteri Pengangkutan',r_dep:'Timbalan Menteri',r_sec:'Ketua Setiausaha',
+r_d1:'Pengarah Pendaftaran',r_d2:'Pengarah Penguatkuasaan',r_d3:'Pengarah Teknikal',r_d4:'Pengarah Pembangunan',
+news_k:'Terkini',news_h:'Pengumuman',
+d1:'30 Nov 2026',d2:'29 Nov 2026',d3:'28 Nov 2026',
+n1h:'Portal MOT Beta Dilancarkan',n1p:'Versi beta laman web rasmi kini dibuka untuk ujian dan maklum balas.',t1:'Sistem',
+n2h:'Sistem Plat myKL Aktif',n2p:'Pemain kini boleh mendaftar plat kenderaan melalui bot Discord.',t2:'Pendaftaran',
+n3h:'Pengambilan Pegawai Dibuka',n3p:'Kami mencari pegawai berdedikasi untuk menyertai kementerian.',t3:'Pengambilan',
+cta_h:'Berminat menyertai Kementerian?',cta_p:'Sertai server Discord rasmi kami untuk maklumat pendaftaran dan temuduga.',cta_b:'Sertai Discord',
+f_desc:'Jabatan pengangkutan komuniti roleplay Malaysia. Portal ini sedang dalam fasa beta.',
+f_links:'Pautan',f_contact:'Hubungi',f_dc:'Discord Rasmi',f_cp:'Aduan',
+dev_k:'Pasukan Pembangunan',dev_h:'Pembangun',r_dev:'Pembangun',
+staff_k:'Terhad',staff_h:'Kawasan Staf',staff_p:'Untuk staf MOT sahaja. Kod akses disiarkan di channel Discord staf dan berubah setiap minggu.',
+staff_ph:'Masukkan kod akses',staff_btn:'Buka',staff_lock:'Kunci',staff_welcome:'Selamat datang, staf. Semua di bawah adalah sulit.',
+staff_wrong:'Kod salah atau sudah tamat tempoh.',staff_wait:'Terlalu banyak percubaan. Cuba lagi dalam beberapa minit.',staff_off:'Kawasan staf tidak tersedia buat masa ini.',
+disc:'© 2026 [MYX] Ministry of Transport. Ini ialah laman komuniti roleplay (permainan) dan <b>tidak berkaitan</b> dengan Kerajaan Malaysia atau mana-mana kementerian sebenar.'
+}};
+
+let lang='en';let staffData=null;
+try{const s=localStorage.getItem('myx-lang');if(s==='en'||s==='ms')lang=s}catch(e){}
+
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=T[l][el.dataset.i];if(v!==undefined)el.innerHTML=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('myx-lang',l)}catch(e){}
+  const pwEl=document.getElementById('pw');if(pwEl)pwEl.placeholder=T[l].staff_ph;
+  if(staffData)renderStaff();
+  tick();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+
+// clock (Malaysia time)
+function tick(){
+  document.getElementById('clock').textContent=new Date().toLocaleString(lang==='ms'?'ms-MY':'en-GB',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Kuala_Lumpur'})+' MYT';
+}
+setInterval(tick,1000);
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;co.unobserve(e.target);
+  const el=e.target,n=+el.dataset.n,s=el.dataset.s||'';let c=0;const step=Math.max(1,Math.ceil(n/50));
+  const iv=setInterval(()=>{c+=step;if(c>=n){c=n;clearInterval(iv)}el.textContent=c+s},28);
+}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
+
+// nav shadow + mobile menu close
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('sh',scrollY>10),{passive:true});
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));
+
+// ---- staff area (password is checked on the server: /api/staff) ----
+const gate=document.getElementById('gate'),vault=document.getElementById('vault'),
+      vbody=document.getElementById('vbody'),pwmsg=document.getElementById('pwmsg'),pwEl=document.getElementById('pw');
+
+function renderStaff(){
+  vbody.textContent='';
+  (staffData.items||[]).forEach(it=>{
+    const url=it.url&&/^https:\/\//.test(it.url)?it.url:'';
+    const el=document.createElement(url?'a':'div');
+    el.className='card';
+    if(url){el.href=url;el.target='_blank';el.rel='noopener'}
+    el.innerHTML='<div class="ic"><svg class="i"><use href="#i-doc"/></svg></div><h3></h3><p></p>';
+    el.querySelector('h3').textContent=(it.title&&(it.title[lang]||it.title.en))||'';
+    el.querySelector('p').textContent=(it.desc&&(it.desc[lang]||it.desc.en))||'';
+    vbody.appendChild(el);
+  });
+  gate.hidden=true;vault.hidden=false;
+}
+function lockStaff(){
+  staffData=null;vbody.textContent='';vault.hidden=true;gate.hidden=false;pwEl.value='';pwmsg.textContent='';
+  try{sessionStorage.removeItem('myx-staff')}catch(e){}
+}
+async function unlockStaff(code,silent){
+  pwmsg.textContent='';
+  try{
+    const r=await fetch('/api/staff',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:code})});
+    if(r.status===401){if(!silent)pwmsg.textContent=T[lang].staff_wrong;try{sessionStorage.removeItem('myx-staff')}catch(e){}return}
+    if(r.status===429){pwmsg.textContent=T[lang].staff_wait;return}
+    if(!r.ok)throw new Error('bad');
+    staffData=await r.json();
+    try{sessionStorage.setItem('myx-staff',code)}catch(e){}
+    renderStaff();
+  }catch(e){if(!silent)pwmsg.textContent=T[lang].staff_off}
+}
+document.getElementById('pwform').addEventListener('submit',e=>{e.preventDefault();unlockStaff(pwEl.value.trim(),false)});
+document.getElementById('lockbtn').addEventListener('click',lockStaff);
+try{const saved=sessionStorage.getItem('myx-staff');if(saved)unlockStaff(saved,true)}catch(e){}
+
+setLang(lang);
+</script>
+</body>
+</html>

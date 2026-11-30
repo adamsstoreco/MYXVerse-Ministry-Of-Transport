@@ -172,13 +172,21 @@ button.btn{font-family:'Inter',sans-serif;cursor:pointer}
 .vhead .btn{padding:9px 18px;background:none}
 #vbody{text-align:left;grid-template-columns:repeat(2,1fr)}
 #vbody a.card{display:block}
+#pform{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;text-align:left;margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+#pform h3{grid-column:1/-1;font-size:20px;color:#fff}
+#pform label{display:grid;gap:6px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600}
+#pform input,#pform select{background:#000;border:1px solid var(--line);color:#fff;font:500 15px 'Inter',sans-serif;padding:12px 14px;border-radius:4px;outline:none;transition:.25s;text-transform:none;letter-spacing:0;width:100%}
+#pform input:focus,#pform select:focus{border-color:var(--y);box-shadow:0 0 0 3px rgba(250,204,21,.18)}
+#pform .full{grid-column:1/-1}
+#pmsg{grid-column:1/-1;min-height:22px;font-size:13px}
+#pmsg.ok{color:#86efac}#pmsg.err{color:#ff7a7a}
 
 @media(max-width:900px){
   .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#0a0a0a;padding:18px 28px;gap:14px;border-bottom:1px solid var(--line)}
   .links.open{display:flex}
   .menu-btn{display:block}
   .hero{padding:64px 22px 130px}
-  .hero-in,.about,.grid,.f-in,#vbody{grid-template-columns:1fr}
+  .hero-in,.about,.grid,.f-in,#vbody,#pform{grid-template-columns:1fr}
   .emblem{display:none}
   .quick{grid-template-columns:1fr 1fr;margin-top:-60px}
   .quick a:nth-child(2){border-right:0}
@@ -365,6 +373,35 @@ button.btn{font-family:'Inter',sans-serif;cursor:pointer}
       <div id="vault" hidden>
         <div class="vhead"><span data-i="staff_welcome">Welcome, staff. Everything below is confidential.</span><button id="lockbtn" class="btn ghost" type="button"><span data-i="staff_lock">Lock</span></button></div>
         <div class="grid" id="vbody"></div>
+        <form id="pform" autocomplete="off">
+          <h3 data-i="pf_h">Plate Management</h3>
+          <label class="full"><span data-i="pf_act">Action</span>
+            <select id="pact" name="action">
+              <option value="setplate" data-i="pf_set">Set fixed plate</option>
+              <option value="setprefix" data-i="pf_prefix">Set prefix plate</option>
+              <option value="removeplate" data-i="pf_remove">Remove plate</option>
+            </select></label>
+          <label class="full" data-act="setplate setprefix removeplate"><span data-i="pf_staff">Your name (for the audit log)</span>
+            <input name="staffName" maxlength="40" required></label>
+          <label data-act="setplate"><span data-i="pf_staffid">Your Roblox UserId</span>
+            <input name="staffId" inputmode="numeric" pattern="\d+" maxlength="20" required></label>
+          <label data-act="setplate setprefix removeplate"><span data-i="pf_player">Player Roblox UserId</span>
+            <input name="playerId" inputmode="numeric" pattern="\d+" maxlength="20" required></label>
+          <label data-act="setplate"><span data-i="pf_plate">Plate text</span>
+            <input name="plate" maxlength="20" required></label>
+          <label data-act="setprefix"><span data-i="pf_prefixl">Prefix</span>
+            <input name="prefix" maxlength="20" required></label>
+          <label data-act="setplate"><span data-i="pf_cur">Currency</span>
+            <select name="currency"><option value="RM">RM</option><option value="ROBUX">Robux</option></select></label>
+          <label data-act="setplate"><span data-i="pf_amt">Amount paid</span>
+            <input name="amount" type="number" step="0.01" min="0.01" required></label>
+          <label data-act="setprefix"><span data-i="pf_pay">Payment (optional)</span>
+            <input name="payment" maxlength="60"></label>
+          <label class="full" data-act="removeplate"><span data-i="pf_reason">Reason (optional)</span>
+            <input name="reason" maxlength="200"></label>
+          <button class="btn gold full" type="submit"><span data-i="pf_btn">Submit</span></button>
+          <div id="pmsg" role="status"></div>
+        </form>
       </div>
     </div>
   </div>
@@ -426,6 +463,9 @@ dev_k:'Development Team',dev_h:'Developers',r_dev:'Developer',
 staff_k:'Restricted',staff_h:'Staff Area',staff_p:'For MOT staff only. The access code is posted in the staff Discord channel and changes every week.',
 staff_ph:'Enter access code',staff_btn:'Unlock',staff_lock:'Lock',staff_welcome:'Welcome, staff. Everything below is confidential.',
 staff_wrong:'Incorrect or expired code.',staff_wait:'Too many attempts. Try again in a few minutes.',staff_off:'Staff area is unavailable right now.',
+pf_h:'Plate Management',pf_act:'Action',pf_set:'Set fixed plate',pf_prefix:'Set prefix plate',pf_remove:'Remove plate',
+pf_staff:'Your name (for the audit log)',pf_staffid:'Your Roblox UserId',pf_player:'Player Roblox UserId',pf_plate:'Plate text',pf_prefixl:'Prefix',
+pf_cur:'Currency',pf_amt:'Amount paid',pf_pay:'Payment (optional)',pf_reason:'Reason (optional)',pf_btn:'Submit',
 disc:'© 2026 [MYX] Ministry of Transport. This is a roleplay (game) community website and is <b>not affiliated</b> with the Government of Malaysia or any real ministry.'
 },
 ms:{
@@ -464,10 +504,13 @@ dev_k:'Pasukan Pembangunan',dev_h:'Pembangun',r_dev:'Pembangun',
 staff_k:'Terhad',staff_h:'Kawasan Staf',staff_p:'Untuk staf MOT sahaja. Kod akses disiarkan di channel Discord staf dan berubah setiap minggu.',
 staff_ph:'Masukkan kod akses',staff_btn:'Buka',staff_lock:'Kunci',staff_welcome:'Selamat datang, staf. Semua di bawah adalah sulit.',
 staff_wrong:'Kod salah atau sudah tamat tempoh.',staff_wait:'Terlalu banyak percubaan. Cuba lagi dalam beberapa minit.',staff_off:'Kawasan staf tidak tersedia buat masa ini.',
+pf_h:'Pengurusan Plat',pf_act:'Tindakan',pf_set:'Tetapkan plat tetap',pf_prefix:'Tetapkan plat prefix',pf_remove:'Buang plat',
+pf_staff:'Nama anda (untuk log audit)',pf_staffid:'UserId Roblox anda',pf_player:'UserId Roblox pemain',pf_plate:'Teks plat',pf_prefixl:'Prefix',
+pf_cur:'Mata wang',pf_amt:'Jumlah bayaran',pf_pay:'Bayaran (pilihan)',pf_reason:'Sebab (pilihan)',pf_btn:'Hantar',
 disc:'© 2026 [MYX] Ministry of Transport. Ini ialah laman komuniti roleplay (permainan) dan <b>tidak berkaitan</b> dengan Kerajaan Malaysia atau mana-mana kementerian sebenar.'
 }};
 
-let lang='en';let staffData=null;
+let lang='en';let staffData=null;let staffCode='';
 try{const s=localStorage.getItem('myx-lang');if(s==='en'||s==='ms')lang=s}catch(e){}
 
 function setLang(l){
@@ -524,7 +567,7 @@ function renderStaff(){
   gate.hidden=true;vault.hidden=false;
 }
 function lockStaff(){
-  staffData=null;vbody.textContent='';vault.hidden=true;gate.hidden=false;pwEl.value='';pwmsg.textContent='';
+  staffData=null;staffCode='';vbody.textContent='';vault.hidden=true;gate.hidden=false;pwEl.value='';pwmsg.textContent='';
   try{sessionStorage.removeItem('myx-staff')}catch(e){}
 }
 async function unlockStaff(code,silent){
@@ -534,7 +577,7 @@ async function unlockStaff(code,silent){
     if(r.status===401){if(!silent)pwmsg.textContent=T[lang].staff_wrong;try{sessionStorage.removeItem('myx-staff')}catch(e){}return}
     if(r.status===429){pwmsg.textContent=T[lang].staff_wait;return}
     if(!r.ok)throw new Error('bad');
-    staffData=await r.json();
+    staffData=await r.json();staffCode=code;
     try{sessionStorage.setItem('myx-staff',code)}catch(e){}
     renderStaff();
   }catch(e){if(!silent)pwmsg.textContent=T[lang].staff_off}
@@ -542,6 +585,32 @@ async function unlockStaff(code,silent){
 document.getElementById('pwform').addEventListener('submit',e=>{e.preventDefault();unlockStaff(pwEl.value.trim(),false)});
 document.getElementById('lockbtn').addEventListener('click',lockStaff);
 try{const saved=sessionStorage.getItem('myx-staff');if(saved)unlockStaff(saved,true)}catch(e){}
+
+// ---- plate management (server re-checks the code on /api/plate) ----
+const pform=document.getElementById('pform'),pact=document.getElementById('pact'),pmsg2=document.getElementById('pmsg');
+function syncAct(){
+  pform.querySelectorAll('[data-act]').forEach(el=>{
+    const on=el.dataset.act.split(' ').includes(pact.value);
+    el.hidden=!on;el.querySelectorAll('input,select').forEach(i=>i.disabled=!on);
+  });
+}
+pact.addEventListener('change',syncAct);syncAct();
+pform.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=pform.querySelector('button[type=submit]');
+  const body={password:staffCode};
+  pform.querySelectorAll('input:not(:disabled),select:not(:disabled)').forEach(el=>{if(el.name)body[el.name]=el.value.trim()});
+  pmsg2.className='';pmsg2.textContent='...';btn.disabled=true;
+  try{
+    const r=await fetch('/api/plate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    if(r.status===401){lockStaff();pwmsg.textContent=T[lang].staff_wrong;return}
+    pmsg2.className=r.ok?'ok':'err';
+    pmsg2.textContent=j.message||(r.ok?'OK':T[lang].staff_off);
+    if(r.ok)['playerId','plate','prefix','amount','payment','reason'].forEach(n=>{const f=pform.elements[n];if(f)f.value=''});
+  }catch(err){pmsg2.className='err';pmsg2.textContent=T[lang].staff_off}
+  finally{btn.disabled=false}
+});
 
 setLang(lang);
 </script>
